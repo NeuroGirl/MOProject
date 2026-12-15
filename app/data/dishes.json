@@ -11,7 +11,6 @@
      "ingredients": {"crispbread": 80, "peanut_butter": 30, "jam": 20, "bananas": 100}},
     {"id": "b_rice_raisins", "name": "Рисовая каша с изюмом", "slot": "breakfast",
      "ingredients": {"rice": 70, "milk_uht": 250, "sugar": 15, "raisins": 20}},
-
     {"id": "l_beef_soup", "name": "Суп с говядиной, капустой и картофелем", "slot": "lunch",
      "ingredients": {"beef_frozen": 80, "potatoes": 200, "cabbage": 100, "carrots": 50, "onions": 30, "oil": 10, "canned_tomatoes": 50, "crispbread": 40}},
     {"id": "l_pilaf", "name": "Плов с курицей", "slot": "lunch",
@@ -26,7 +25,6 @@
      "ingredients": {"buckwheat": 100, "chicken_frozen": 120, "veg_frozen": 150, "oil": 10}},
     {"id": "l_lentil_rice", "name": "Чечевица с рисом и томатами", "slot": "lunch",
      "ingredients": {"lentils": 90, "rice": 80, "canned_tomatoes": 100, "veg_frozen": 100, "oil": 15}},
-
     {"id": "d_rice_tuna", "name": "Рис с тунцом и овощами", "slot": "dinner",
      "ingredients": {"rice": 90, "canned_tuna": 100, "veg_frozen": 150, "oil": 10}},
     {"id": "d_mash_fish", "name": "Картофельное пюре с рыбой", "slot": "dinner",
@@ -41,61 +39,14 @@
      "ingredients": {"eggs": 120, "tomatoes": 100, "cabbage": 100, "oil": 10, "crispbread": 70}},
     {"id": "b_couscous_milk", "name": "Кускус с сухим молоком, изюмом и мёдом","slot": "breakfast",
       "ingredients": {"couscous": 70, "powdered_milk": 20, "raisins": 20, "honey": 15}},
-    {
-      "id": "b_cornmeal_porridge",
-      "name": "Кукурузная каша с сухим молоком и сахаром",
-      "slot": "breakfast",
-      "ingredients": {
-        "cornmeal": 70,
-        "powdered_milk": 20,
-        "sugar": 10,
-        "butter": 8
-      }
-    },
-    {
-      "id": "b_crispbread_honey",
-      "name": "Хлебцы с арахисовой пастой и мёдом",
-      "slot": "breakfast",
-      "ingredients": {
-        "crispbread": 60,
-        "peanut_butter": 25,
-        "honey": 15
-      }
-    },
-    {
-      "id": "b_chocolate_oatmeal",
-      "name": "Овсяная каша с сухим молоком и шоколадом",
-      "slot": "breakfast",
-      "ingredients": {
-        "oats": 70,
-        "powdered_milk": 20,
-        "dark_chocolate": 15,
-        "sugar": 5
-      }
-    },
-    {
-      "id": "b_chickpea_spread",
-      "name": "Хлебцы с нутовой пастой",
-      "slot": "breakfast",
-      "ingredients": {
-        "chickpeas": 60,
-        "oil": 8,
-        "crispbread": 50,
-        "dried_vegetables": 5
-      }
-    },
-    {
-      "id": "l_pea_soup",
-      "name": "Гороховый суп с сухими овощами и хлебцами",
-      "slot": "lunch",
-      "ingredients": {
-        "split_peas": 80,
-        "dried_vegetables": 15,
-        "bouillon_cubes": 5,
-        "oil": 8,
-        "crispbread": 40
-      }
-    },
+    {"id": "b_cornmeal_porridge", "name": "Кукурузная каша с сухим молоком и сахаром", "slot": "breakfast",
+      "ingredients": {"cornmeal": 70, "powdered_milk": 20, "sugar": 10, "butter": 8}},
+    {"id": "b_chocolate_oatmeal", "name": "Овсяная каша с сухим молоком и шоколадом", "slot": "breakfast",
+      "ingredients": {"oats": 70, "powdered_milk": 20, "dark_chocolate": 15, "sugar": 5}},
+    {"id": "b_chickpea_spread", "name": "Хлебцы с нутовой пастой", "slot": "breakfast",
+      "ingredients": {"chickpeas": 60, "oil": 8, "crispbread": 50, "dried_vegetables": 5}},
+    {"id": "l_pea_soup", "name": "Гороховый суп с сухими овощами и хлебцами", "slot": "lunch",
+      "ingredients": {"split_peas": 80, "dried_vegetables": 15, "bouillon_cubes": 5, "oil": 8, "crispbread": 40}},
     {
       "id": "l_chickpea_tomato_stew",
       "name": "Нутовое рагу с томатной пастой и кускусом",
@@ -128,129 +79,6 @@
         "canned_sardines": 100,
         "canned_corn": 60,
         "dried_vegetables": 8
-      }
-    },
-    {
-      "id": "l_bean_tomato_soup",
-      "name": "Фасолевый суп с томатной пастой",
-      "slot": "lunch",
-      "ingredients": {
-        "dried_beans": 70,
-        "tomato_paste": 25,
-        "dried_vegetables": 15,
-        "bouillon_cubes": 5,
-        "oil": 8
-      }
-    },
-    {
-      "id": "l_couscous_mackerel",
-      "name": "Кускус со скумбрией и овощами",
-      "slot": "lunch",
-      "ingredients": {
-        "couscous": 80,
-        "canned_mackerel": 100,
-        "dried_vegetables": 12,
-        "tomato_paste": 15
-      }
-    },
-    {
-      "id": "l_mashed_potato_meat",
-      "name": "Картофельное пюре быстрого приготовления с мясными консервами",
-      "slot": "lunch",
-      "ingredients": {
-        "instant_mashed_potato": 70,
-        "canned_meat": 100,
-        "dried_vegetables": 10,
-        "butter": 8
-      }
-    },
-    {
-      "id": "d_lentil_tomato_stew",
-      "name": "Чечевица с томатной пастой и сушёными овощами",
-      "slot": "dinner",
-      "ingredients": {
-        "lentils": 80,
-        "tomato_paste": 25,
-        "dried_vegetables": 15,
-        "oil": 10
-      }
-    },
-    {
-      "id": "d_canned_fish_pasta",
-      "name": "Макароны с тунцом и томатной пастой",
-      "slot": "dinner",
-      "ingredients": {
-        "pasta": 90,
-        "canned_tuna": 80,
-        "tomato_paste": 25,
-        "dried_vegetables": 10
-      }
-    },
-    {
-      "id": "d_chickpea_cornmeal",
-      "name": "Нут с кукурузной кашей",
-      "slot": "dinner",
-      "ingredients": {
-        "chickpeas": 70,
-        "cornmeal": 60,
-        "dried_vegetables": 12,
-        "oil": 10
-      }
-    },
-    {
-      "id": "d_bean_corn_stew",
-      "name": "Фасоль с кукурузой и томатной пастой",
-      "slot": "dinner",
-      "ingredients": {
-        "canned_beans": 180,
-        "canned_corn": 70,
-        "tomato_paste": 25,
-        "dried_vegetables": 10,
-        "oil": 8
-      }
-    },
-    {
-      "id": "d_sardine_couscous",
-      "name": "Кускус с сардинами и томатами",
-      "slot": "dinner",
-      "ingredients": {
-        "couscous": 80,
-        "canned_sardines": 90,
-        "tomato_paste": 20,
-        "dried_vegetables": 10
-      }
-    },
-    {
-      "id": "d_pea_meat_stew",
-      "name": "Гороховое рагу с мясными консервами",
-      "slot": "dinner",
-      "ingredients": {
-        "split_peas": 70,
-        "canned_meat": 80,
-        "dried_vegetables": 15,
-        "oil": 5
-      }
-    },
-    {
-      "id": "d_mushroom_buckwheat",
-      "name": "Гречка с сушёными грибами",
-      "slot": "dinner",
-      "ingredients": {
-        "buckwheat": 90,
-        "dried_mushrooms": 10,
-        "dried_vegetables": 10,
-        "oil": 10
-      }
-    },
-    {
-      "id": "d_tuna_crispbread",
-      "name": "Тунец с хлебцами и кукурузой",
-      "slot": "dinner",
-      "ingredients": {
-        "canned_tuna": 100,
-        "crispbread": 60,
-        "canned_corn": 60,
-        "tomato_paste": 15
       }
     }
   ],

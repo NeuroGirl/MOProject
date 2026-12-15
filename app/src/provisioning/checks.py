@@ -95,9 +95,9 @@ def run_checks(problem: Problem, days: List[DayPlan], purchase: List[PurchaseLin
     fmin, fmax = span("fat"); cmin, _ = span("carbs")
     checks += [
         Check("C4a", "Калорийность суток не меньше нормы", kmin >= nm.kcal_min - TOL, kmin, nm.kcal_min, "ккал"),
-        Check("C4c", "Белки не меньше нормы", pmin >= nm.protein_min - TOL, pmin, nm.protein_min, "г"),
-        Check("C4d", "Жиры не меньше нормы", fmin >= nm.fat_min - TOL, fmin, nm.fat_min, "г"),
-        Check("C4f", "Углеводы не меньше нормы", cmin >= nm.carbs_min - TOL, cmin, nm.carbs_min, "г"),
+        Check("C4b", "Белки не меньше нормы", pmin >= nm.protein_min - TOL, pmin, nm.protein_min, "г"),
+        Check("C4c", "Жиры не меньше нормы", fmin >= nm.fat_min - TOL, fmin, nm.fat_min, "г"),
+        Check("C4d", "Углеводы не меньше нормы", cmin >= nm.carbs_min - TOL, cmin, nm.carbs_min, "г"),
     ]
 
     # C5: доля калорий каждого приёма пищи
