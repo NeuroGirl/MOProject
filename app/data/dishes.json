@@ -1,0 +1,47 @@
+{
+  "_comment": "Граммы СЫРЬЯ на одну порцию на одного человека. Приём пищи: breakfast | lunch | dinner.",
+  "dishes": [
+    {"id": "b_oatmeal", "name": "Овсянка на молоке с сахаром", "slot": "breakfast",
+     "ingredients": {"oats": 70, "milk_uht": 200, "sugar": 10}},
+    {"id": "b_omelette", "name": "Омлет с сыром и хлебцами", "slot": "breakfast",
+     "ingredients": {"eggs": 150, "cheese": 30, "butter": 10, "crispbread": 60}},
+    {"id": "b_buckwheat", "name": "Гречневая каша с маслом и молоком", "slot": "breakfast",
+     "ingredients": {"buckwheat": 80, "butter": 10, "milk_uht": 150}},
+    {"id": "b_sandwich", "name": "Хлебцы с арахисовой пастой, джемом и бананом", "slot": "breakfast",
+     "ingredients": {"crispbread": 80, "peanut_butter": 30, "jam": 20, "bananas": 100}},
+    {"id": "b_rice_raisins", "name": "Рисовая каша с изюмом", "slot": "breakfast",
+     "ingredients": {"rice": 70, "milk_uht": 250, "sugar": 15, "raisins": 20}},
+
+    {"id": "l_beef_soup", "name": "Суп с говядиной, капустой и картофелем", "slot": "lunch",
+     "ingredients": {"beef_frozen": 80, "potatoes": 200, "cabbage": 100, "carrots": 50, "onions": 30, "oil": 10, "canned_tomatoes": 50, "crispbread": 40}},
+    {"id": "l_pilaf", "name": "Плов с курицей", "slot": "lunch",
+     "ingredients": {"rice": 100, "chicken_frozen": 150, "carrots": 60, "onions": 40, "oil": 15}},
+    {"id": "l_navy_pasta", "name": "Макароны по-флотски", "slot": "lunch",
+     "ingredients": {"pasta": 110, "beef_frozen": 100, "onions": 40, "oil": 10, "canned_tomatoes": 80}},
+    {"id": "l_lentil_soup", "name": "Чечевичный суп с овощами", "slot": "lunch",
+     "ingredients": {"lentils": 90, "potatoes": 150, "carrots": 50, "onions": 30, "oil": 10, "crispbread": 50}},
+    {"id": "l_fish_potato", "name": "Рыба с картофелем", "slot": "lunch",
+     "ingredients": {"fish_frozen": 180, "potatoes": 250, "onions": 30, "carrots": 40, "oil": 10}},
+    {"id": "l_buckwheat_chicken", "name": "Гречка с курицей и овощами", "slot": "lunch",
+     "ingredients": {"buckwheat": 100, "chicken_frozen": 120, "veg_frozen": 150, "oil": 10}},
+    {"id": "l_lentil_rice", "name": "Чечевица с рисом и томатами", "slot": "lunch",
+     "ingredients": {"lentils": 90, "rice": 80, "canned_tomatoes": 100, "veg_frozen": 100, "oil": 15}},
+
+    {"id": "d_rice_tuna", "name": "Рис с тунцом и овощами", "slot": "dinner",
+     "ingredients": {"rice": 90, "canned_tuna": 100, "veg_frozen": 150, "oil": 10}},
+    {"id": "d_mash_fish", "name": "Картофельное пюре с рыбой", "slot": "dinner",
+     "ingredients": {"potatoes": 300, "fish_frozen": 150, "butter": 15, "milk_uht": 50}},
+    {"id": "d_bean_stew", "name": "Фасолевое рагу с сыром", "slot": "dinner",
+     "ingredients": {"canned_beans": 250, "canned_tomatoes": 100, "onions": 40, "oil": 10, "crispbread": 60, "cheese": 20}},
+    {"id": "d_bolognese", "name": "Паста болоньезе", "slot": "dinner",
+     "ingredients": {"pasta": 100, "beef_frozen": 100, "canned_tomatoes": 120, "onions": 40, "oil": 10, "cheese": 15}},
+    {"id": "d_chicken_stew", "name": "Куриное рагу с картофелем", "slot": "dinner",
+     "ingredients": {"chicken_frozen": 150, "potatoes": 250, "carrots": 70, "onions": 30, "oil": 10}},
+    {"id": "d_egg_salad", "name": "Яичница с овощным салатом", "slot": "dinner",
+     "ingredients": {"eggs": 120, "tomatoes": 100, "cabbage": 100, "oil": 10, "crispbread": 70}}
+  ],
+  "supplements": {
+    "crispbread": 200, "apples": 300, "milk_uht": 400, "peanut_butter": 50, "raisins": 50,
+    "sugar": 40, "cheese": 50, "oil": 20, "jam": 40, "butter": 30
+  }
+}

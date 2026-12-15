@@ -1,0 +1,19 @@
+{
+  "crew": 12,
+  "weeks": 3,
+  "budget": 1200.0,
+  "price_principle": "mean",
+  "variety_window": 2,
+  "reserve": 0.10,
+  "norms": {
+    "kcal_min": 2800, "kcal_max": 3400,
+    "protein_min": 90,
+    "fat_min": 70, "fat_max": 120,
+    "carbs_min": 350,
+    "slot_kcal_share_min": 0.15,
+    "scale_min": 0.6, "scale_max": 1.5
+  },
+  "storage_l": {"dry": 1500, "chilled": 500, "frozen": 500},
+  "products_file": "products.csv",
+  "dishes_file": "dishes.json"
+}
