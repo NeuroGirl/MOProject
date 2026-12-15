@@ -1,7 +1,7 @@
 """Модель задачи: множества, параметры, нормы питания.
 
 Единицы: масса сырья в граммах на человека (блюда, добавки) и в кг (закупка),
-деньги в EUR, объём в литрах, нутриенты: ккал и граммы на человека в сутки.
+деньги в RUB, объём в литрах, нутриенты: ккал и граммы на человека в сутки.
 """
 from __future__ import annotations
 
@@ -27,8 +27,8 @@ class Product:
     protein: float       # г на 100 г
     fat: float
     carbs: float
-    price_mean: float    # EUR/кг, среднее
-    price_max: float     # EUR/кг, наихудшее значение диапазона
+    price_mean: float    # RUB/кг, среднее
+    price_max: float     # RUB/кг, наихудшее значение диапазона
     shelf_days: int      # сколько суток продукт пригоден к использованию
     pack_kg: float       # размер минимальной упаковки, кг
     volume_l_per_kg: float
@@ -48,12 +48,10 @@ class Dish:
 @dataclass(frozen=True)
 class Norms:
     """Суточные нормы на одного человека и границы порций."""
-    kcal_min: float = 2800.0
-    kcal_max: float = 3400.0
-    protein_min: float = 90.0
-    fat_min: float = 70.0
-    fat_max: float = 120.0
-    carbs_min: float = 350.0
+    kcal_min: float = 4000.0
+    protein_min: float = 140.0
+    fat_min: float = 130.0
+    carbs_min: float = 520.0
     slot_kcal_share_min: float = 0.15
     scale_min: float = 0.6
     scale_max: float = 1.5
@@ -95,7 +93,7 @@ class DayPlan:
     supplements_g: Dict[str, float]           # г на человека
     nutrients: Dict[str, float]               # на человека за сутки
     slot_kcal: Tuple[float, float, float]
-    cost_person: float                        # EUR на человека в сутки
+    cost_person: float                        # RUB на человека в сутки
 
 
 @dataclass
@@ -104,7 +102,7 @@ class PurchaseLine:
     need_kg: float       # потребность с резервом
     packs: int
     bought_kg: float
-    cost: float          # EUR при ценах выбранного принципа
+    cost: float          # RUB при ценах выбранного принципа
 
 
 @dataclass
@@ -124,7 +122,7 @@ class Solution:
     problem: Problem
     days: List[DayPlan] = field(default_factory=list)
     purchase: List[PurchaseLine] = field(default_factory=list)
-    criterion: float = float("nan")              # стоимость закупки (с упаковками), EUR
+    criterion: float = float("nan")              # стоимость закупки (с упаковками), RUB
     cost_fractional: float = float("nan")        # оптимум ДП до округления упаковок
     cost_at_mean: float = float("nan")
     cost_at_worst: float = float("nan")

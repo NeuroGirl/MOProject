@@ -1,0 +1,935 @@
+{
+  "status": "ok",
+  "message": "Все жёсткие ограничения выполнены.",
+  "planner": "bellman",
+  "criterion_rub": 149919.5,
+  "cost_fractional_rub": 142655.35604613437,
+  "cost_at_mean_rub": 149919.5,
+  "cost_at_worst_rub": 190803.5,
+  "input": {
+    "crew": 12,
+    "weeks": 3,
+    "budget": 150000.0,
+    "price_principle": "mean",
+    "variety_window": 2,
+    "reserve": 0.1
+  },
+  "days": [
+    {
+      "day": 1,
+      "dishes": [
+        "b_oatmeal",
+        "l_lentil_rice",
+        "d_egg_salad"
+      ],
+      "scales": [
+        1.5,
+        1.5,
+        1.124437781109445
+      ],
+      "supplements_g": {
+        "crispbread": 200.0,
+        "milk_uht": 324.1675324425006,
+        "peanut_butter": 50.0,
+        "sugar": 39.99999999999999,
+        "oil": 20.0,
+        "butter": 6.001782320334625
+      },
+      "nutrients": {
+        "kcal": 3999.9999999999995,
+        "protein": 139.99999999999997,
+        "fat": 135.95098759102925,
+        "carbs": 552.5915305959321
+      },
+      "cost_person_rub": 478.4851167937583
+    },
+    {
+      "day": 2,
+      "dishes": [
+        "b_buckwheat",
+        "l_lentil_soup",
+        "d_bolognese"
+      ],
+      "scales": [
+        1.5,
+        1.5,
+        0.8658008658008658
+      ],
+      "supplements_g": {
+        "crispbread": 200.0,
+        "milk_uht": 223.80958157158992,
+        "peanut_butter": 50.0,
+        "sugar": 40.00000000000001,
+        "oil": 20.000000000000004,
+        "jam": 6.844747117672853,
+        "butter": 30.0
+      },
+      "nutrients": {
+        "kcal": 4000.0000000000005,
+        "protein": 140.0,
+        "fat": 144.70444422914946,
+        "carbs": 532.4772052821834
+      },
+      "cost_person_rub": 504.2354946848396
+    },
+    {
+      "day": 3,
+      "dishes": [
+        "b_rice_raisins",
+        "l_pilaf",
+        "d_bean_stew"
+      ],
+      "scales": [
+        1.5,
+        1.1939316665684183,
+        0.9569377990430622
+      ],
+      "supplements_g": {
+        "crispbread": 200.00000000000003,
+        "milk_uht": 399.99999999999994,
+        "peanut_butter": 50.0,
+        "sugar": 40.0,
+        "oil": 20.0,
+        "jam": 4.617444427611666,
+        "butter": 29.999999999999996
+      },
+      "nutrients": {
+        "kcal": 4000.0,
+        "protein": 140.0,
+        "fat": 144.63300315264442,
+        "carbs": 533.7714275104893
+      },
+      "cost_person_rub": 551.6692971142638
+    },
+    {
+      "day": 4,
+      "dishes": [
+        "b_oatmeal",
+        "l_lentil_rice",
+        "d_egg_salad"
+      ],
+      "scales": [
+        1.5,
+        1.5,
+        1.124437781109445
+      ],
+      "supplements_g": {
+        "crispbread": 200.0,
+        "milk_uht": 324.1675324425006,
+        "peanut_butter": 50.0,
+        "sugar": 39.99999999999999,
+        "oil": 20.0,
+        "butter": 6.001782320334625
+      },
+      "nutrients": {
+        "kcal": 3999.9999999999995,
+        "protein": 139.99999999999997,
+        "fat": 135.95098759102925,
+        "carbs": 552.5915305959321
+      },
+      "cost_person_rub": 478.4851167937583
+    },
+    {
+      "day": 5,
+      "dishes": [
+        "b_buckwheat",
+        "l_lentil_soup",
+        "d_bolognese"
+      ],
+      "scales": [
+        1.5,
+        1.5,
+        0.8658008658008658
+      ],
+      "supplements_g": {
+        "crispbread": 200.0,
+        "milk_uht": 223.80958157158992,
+        "peanut_butter": 50.0,
+        "sugar": 40.00000000000001,
+        "oil": 20.000000000000004,
+        "jam": 6.844747117672853,
+        "butter": 30.0
+      },
+      "nutrients": {
+        "kcal": 4000.0000000000005,
+        "protein": 140.0,
+        "fat": 144.70444422914946,
+        "carbs": 532.4772052821834
+      },
+      "cost_person_rub": 504.2354946848396
+    },
+    {
+      "day": 6,
+      "dishes": [
+        "b_rice_raisins",
+        "l_pilaf",
+        "d_bean_stew"
+      ],
+      "scales": [
+        1.5,
+        1.1939316665684183,
+        0.9569377990430622
+      ],
+      "supplements_g": {
+        "crispbread": 200.00000000000003,
+        "milk_uht": 399.99999999999994,
+        "peanut_butter": 50.0,
+        "sugar": 40.0,
+        "oil": 20.0,
+        "jam": 4.617444427611666,
+        "butter": 29.999999999999996
+      },
+      "nutrients": {
+        "kcal": 4000.0,
+        "protein": 140.0,
+        "fat": 144.63300315264442,
+        "carbs": 533.7714275104893
+      },
+      "cost_person_rub": 551.6692971142638
+    },
+    {
+      "day": 7,
+      "dishes": [
+        "b_oatmeal",
+        "l_lentil_rice",
+        "d_egg_salad"
+      ],
+      "scales": [
+        1.5,
+        1.5,
+        1.124437781109445
+      ],
+      "supplements_g": {
+        "crispbread": 200.0,
+        "milk_uht": 324.1675324425006,
+        "peanut_butter": 50.0,
+        "sugar": 39.99999999999999,
+        "oil": 20.0,
+        "butter": 6.001782320334625
+      },
+      "nutrients": {
+        "kcal": 3999.9999999999995,
+        "protein": 139.99999999999997,
+        "fat": 135.95098759102925,
+        "carbs": 552.5915305959321
+      },
+      "cost_person_rub": 478.4851167937583
+    },
+    {
+      "day": 8,
+      "dishes": [
+        "b_buckwheat",
+        "l_lentil_soup",
+        "d_bolognese"
+      ],
+      "scales": [
+        1.5,
+        1.5,
+        0.8658008658008658
+      ],
+      "supplements_g": {
+        "crispbread": 200.0,
+        "milk_uht": 223.80958157158992,
+        "peanut_butter": 50.0,
+        "sugar": 40.00000000000001,
+        "oil": 20.000000000000004,
+        "jam": 6.844747117672853,
+        "butter": 30.0
+      },
+      "nutrients": {
+        "kcal": 4000.0000000000005,
+        "protein": 140.0,
+        "fat": 144.70444422914946,
+        "carbs": 532.4772052821834
+      },
+      "cost_person_rub": 504.2354946848396
+    },
+    {
+      "day": 9,
+      "dishes": [
+        "b_rice_raisins",
+        "l_pilaf",
+        "d_bean_stew"
+      ],
+      "scales": [
+        1.5,
+        1.1939316665684183,
+        0.9569377990430622
+      ],
+      "supplements_g": {
+        "crispbread": 200.00000000000003,
+        "milk_uht": 399.99999999999994,
+        "peanut_butter": 50.0,
+        "sugar": 40.0,
+        "oil": 20.0,
+        "jam": 4.617444427611666,
+        "butter": 29.999999999999996
+      },
+      "nutrients": {
+        "kcal": 4000.0,
+        "protein": 140.0,
+        "fat": 144.63300315264442,
+        "carbs": 533.7714275104893
+      },
+      "cost_person_rub": 551.6692971142638
+    },
+    {
+      "day": 10,
+      "dishes": [
+        "b_oatmeal",
+        "l_lentil_rice",
+        "d_rice_tuna"
+      ],
+      "scales": [
+        1.5,
+        1.5,
+        0.9669621273166801
+      ],
+      "supplements_g": {
+        "crispbread": 200.00000000000006,
+        "milk_uht": 48.191221335097424,
+        "peanut_butter": 50.0,
+        "sugar": 40.0,
+        "oil": 20.0,
+        "jam": 1.8230473382150905,
+        "butter": 30.0
+      },
+      "nutrients": {
+        "kcal": 4000.0,
+        "protein": 140.0,
+        "fat": 131.3656715601237,
+        "carbs": 561.8142190232556
+      },
+      "cost_person_rub": 495.10876247849137
+    },
+    {
+      "day": 11,
+      "dishes": [
+        "b_buckwheat",
+        "l_lentil_soup",
+        "d_bolognese"
+      ],
+      "scales": [
+        1.5,
+        1.5,
+        0.8658008658008658
+      ],
+      "supplements_g": {
+        "crispbread": 200.0,
+        "milk_uht": 223.80958157158992,
+        "peanut_butter": 50.0,
+        "sugar": 40.00000000000001,
+        "oil": 20.000000000000004,
+        "jam": 6.844747117672853,
+        "butter": 30.0
+      },
+      "nutrients": {
+        "kcal": 4000.0000000000005,
+        "protein": 140.0,
+        "fat": 144.70444422914946,
+        "carbs": 532.4772052821834
+      },
+      "cost_person_rub": 504.2354946848396
+    },
+    {
+      "day": 12,
+      "dishes": [
+        "b_rice_raisins",
+        "l_pilaf",
+        "d_bean_stew"
+      ],
+      "scales": [
+        1.5,
+        1.1939316665684183,
+        0.9569377990430622
+      ],
+      "supplements_g": {
+        "crispbread": 200.00000000000003,
+        "milk_uht": 399.99999999999994,
+        "peanut_butter": 50.0,
+        "sugar": 40.0,
+        "oil": 20.0,
+        "jam": 4.617444427611666,
+        "butter": 29.999999999999996
+      },
+      "nutrients": {
+        "kcal": 4000.0,
+        "protein": 140.0,
+        "fat": 144.63300315264442,
+        "carbs": 533.7714275104893
+      },
+      "cost_person_rub": 551.6692971142638
+    },
+    {
+      "day": 13,
+      "dishes": [
+        "b_oatmeal",
+        "l_lentil_rice",
+        "d_rice_tuna"
+      ],
+      "scales": [
+        1.5,
+        1.5,
+        0.9669621273166801
+      ],
+      "supplements_g": {
+        "crispbread": 200.00000000000006,
+        "milk_uht": 48.191221335097424,
+        "peanut_butter": 50.0,
+        "sugar": 40.0,
+        "oil": 20.0,
+        "jam": 1.8230473382150905,
+        "butter": 30.0
+      },
+      "nutrients": {
+        "kcal": 4000.0,
+        "protein": 140.0,
+        "fat": 131.3656715601237,
+        "carbs": 561.8142190232556
+      },
+      "cost_person_rub": 495.10876247849137
+    },
+    {
+      "day": 14,
+      "dishes": [
+        "b_buckwheat",
+        "l_lentil_soup",
+        "d_bolognese"
+      ],
+      "scales": [
+        1.5,
+        1.5,
+        0.8658008658008658
+      ],
+      "supplements_g": {
+        "crispbread": 200.0,
+        "milk_uht": 223.80958157158992,
+        "peanut_butter": 50.0,
+        "sugar": 40.00000000000001,
+        "oil": 20.000000000000004,
+        "jam": 6.844747117672853,
+        "butter": 30.0
+      },
+      "nutrients": {
+        "kcal": 4000.0000000000005,
+        "protein": 140.0,
+        "fat": 144.70444422914946,
+        "carbs": 532.4772052821834
+      },
+      "cost_person_rub": 504.2354946848396
+    },
+    {
+      "day": 15,
+      "dishes": [
+        "b_rice_raisins",
+        "l_pilaf",
+        "d_bean_stew"
+      ],
+      "scales": [
+        1.5,
+        1.1939316665684183,
+        0.9569377990430622
+      ],
+      "supplements_g": {
+        "crispbread": 200.00000000000003,
+        "milk_uht": 399.99999999999994,
+        "peanut_butter": 50.0,
+        "sugar": 40.0,
+        "oil": 20.0,
+        "jam": 4.617444427611666,
+        "butter": 29.999999999999996
+      },
+      "nutrients": {
+        "kcal": 4000.0,
+        "protein": 140.0,
+        "fat": 144.63300315264442,
+        "carbs": 533.7714275104893
+      },
+      "cost_person_rub": 551.6692971142638
+    },
+    {
+      "day": 16,
+      "dishes": [
+        "b_oatmeal",
+        "l_lentil_rice",
+        "d_rice_tuna"
+      ],
+      "scales": [
+        1.5,
+        1.5,
+        0.9669621273166801
+      ],
+      "supplements_g": {
+        "crispbread": 200.00000000000006,
+        "milk_uht": 48.191221335097424,
+        "peanut_butter": 50.0,
+        "sugar": 40.0,
+        "oil": 20.0,
+        "jam": 1.8230473382150905,
+        "butter": 30.0
+      },
+      "nutrients": {
+        "kcal": 4000.0,
+        "protein": 140.0,
+        "fat": 131.3656715601237,
+        "carbs": 561.8142190232556
+      },
+      "cost_person_rub": 495.10876247849137
+    },
+    {
+      "day": 17,
+      "dishes": [
+        "b_buckwheat",
+        "l_lentil_soup",
+        "d_bolognese"
+      ],
+      "scales": [
+        1.5,
+        1.5,
+        0.8658008658008658
+      ],
+      "supplements_g": {
+        "crispbread": 200.0,
+        "milk_uht": 223.80958157158992,
+        "peanut_butter": 50.0,
+        "sugar": 40.00000000000001,
+        "oil": 20.000000000000004,
+        "jam": 6.844747117672853,
+        "butter": 30.0
+      },
+      "nutrients": {
+        "kcal": 4000.0000000000005,
+        "protein": 140.0,
+        "fat": 144.70444422914946,
+        "carbs": 532.4772052821834
+      },
+      "cost_person_rub": 504.2354946848396
+    },
+    {
+      "day": 18,
+      "dishes": [
+        "b_rice_raisins",
+        "l_pilaf",
+        "d_bean_stew"
+      ],
+      "scales": [
+        1.5,
+        1.1939316665684183,
+        0.9569377990430622
+      ],
+      "supplements_g": {
+        "crispbread": 200.00000000000003,
+        "milk_uht": 399.99999999999994,
+        "peanut_butter": 50.0,
+        "sugar": 40.0,
+        "oil": 20.0,
+        "jam": 4.617444427611666,
+        "butter": 29.999999999999996
+      },
+      "nutrients": {
+        "kcal": 4000.0,
+        "protein": 140.0,
+        "fat": 144.63300315264442,
+        "carbs": 533.7714275104893
+      },
+      "cost_person_rub": 551.6692971142638
+    },
+    {
+      "day": 19,
+      "dishes": [
+        "b_oatmeal",
+        "l_lentil_rice",
+        "d_rice_tuna"
+      ],
+      "scales": [
+        1.5,
+        1.5,
+        0.9669621273166801
+      ],
+      "supplements_g": {
+        "crispbread": 200.00000000000006,
+        "milk_uht": 48.191221335097424,
+        "peanut_butter": 50.0,
+        "sugar": 40.0,
+        "oil": 20.0,
+        "jam": 1.8230473382150905,
+        "butter": 30.0
+      },
+      "nutrients": {
+        "kcal": 4000.0,
+        "protein": 140.0,
+        "fat": 131.3656715601237,
+        "carbs": 561.8142190232556
+      },
+      "cost_person_rub": 495.10876247849137
+    },
+    {
+      "day": 20,
+      "dishes": [
+        "b_buckwheat",
+        "l_lentil_soup",
+        "d_bolognese"
+      ],
+      "scales": [
+        1.5,
+        1.5,
+        0.8658008658008658
+      ],
+      "supplements_g": {
+        "crispbread": 200.0,
+        "milk_uht": 223.80958157158992,
+        "peanut_butter": 50.0,
+        "sugar": 40.00000000000001,
+        "oil": 20.000000000000004,
+        "jam": 6.844747117672853,
+        "butter": 30.0
+      },
+      "nutrients": {
+        "kcal": 4000.0000000000005,
+        "protein": 140.0,
+        "fat": 144.70444422914946,
+        "carbs": 532.4772052821834
+      },
+      "cost_person_rub": 504.2354946848396
+    },
+    {
+      "day": 21,
+      "dishes": [
+        "b_rice_raisins",
+        "l_pilaf",
+        "d_bean_stew"
+      ],
+      "scales": [
+        1.5,
+        1.1939316665684183,
+        0.9569377990430622
+      ],
+      "supplements_g": {
+        "crispbread": 200.00000000000003,
+        "milk_uht": 399.99999999999994,
+        "peanut_butter": 50.0,
+        "sugar": 40.0,
+        "oil": 20.0,
+        "jam": 4.617444427611666,
+        "butter": 29.999999999999996
+      },
+      "nutrients": {
+        "kcal": 4000.0,
+        "protein": 140.0,
+        "fat": 144.63300315264442,
+        "carbs": 533.7714275104893
+      },
+      "cost_person_rub": 551.6692971142638
+    }
+  ],
+  "purchase": [
+    {
+      "product": "beef_frozen",
+      "need_kg": 8.0,
+      "packs": 2,
+      "bought_kg": 10.0,
+      "cost_rub": 10000.0
+    },
+    {
+      "product": "buckwheat",
+      "need_kg": 11.088000000000001,
+      "packs": 12,
+      "bought_kg": 12.0,
+      "cost_rub": 3600.0
+    },
+    {
+      "product": "butter",
+      "need_kg": 8.751670579885252,
+      "packs": 36,
+      "bought_kg": 9.0,
+      "cost_rub": 7200.0
+    },
+    {
+      "product": "cabbage",
+      "need_kg": 4.452773613193403,
+      "packs": 1,
+      "bought_kg": 5.0,
+      "cost_rub": 500.0
+    },
+    {
+      "product": "canned_beans",
+      "need_kg": 22.10526315789474,
+      "packs": 56,
+      "bought_kg": 22.400000000000002,
+      "cost_rub": 4480.0
+    },
+    {
+      "product": "canned_tomatoes",
+      "need_kg": 32.3021052631579,
+      "packs": 81,
+      "bought_kg": 32.4,
+      "cost_rub": 5832.0
+    },
+    {
+      "product": "canned_tuna",
+      "need_kg": 5.105560032232072,
+      "packs": 26,
+      "bought_kg": 5.2,
+      "cost_rub": 5200.0
+    },
+    {
+      "product": "carrots",
+      "need_kg": 13.549157159455314,
+      "packs": 3,
+      "bought_kg": 15.0,
+      "cost_rub": 1500.0
+    },
+    {
+      "product": "cheese",
+      "need_kg": 2.968421052631579,
+      "packs": 3,
+      "bought_kg": 3.0,
+      "cost_rub": 3000.0
+    },
+    {
+      "product": "chicken_frozen",
+      "need_kg": 16.54789289863828,
+      "packs": 4,
+      "bought_kg": 20.0,
+      "cost_rub": 13000.0
+    },
+    {
+      "product": "crispbread",
+      "need_kg": 70.79220468713011,
+      "packs": 284,
+      "bought_kg": 71.0,
+      "cost_rub": 31950.0
+    },
+    {
+      "product": "eggs",
+      "need_kg": 5.3433283358320836,
+      "packs": 3,
+      "bought_kg": 5.4,
+      "cost_rub": 1890.0000000000002
+    },
+    {
+      "product": "jam",
+      "need_kg": 1.1553633982420464,
+      "packs": 3,
+      "bought_kg": 1.35,
+      "cost_rub": 472.50000000000006
+    },
+    {
+      "product": "lentils",
+      "need_kg": 24.948000000000004,
+      "packs": 25,
+      "bought_kg": 25.0,
+      "cost_rub": 7500.0
+    },
+    {
+      "product": "milk_uht",
+      "need_kg": 156.18153610843106,
+      "packs": 157,
+      "bought_kg": 157.0,
+      "cost_rub": 17270.0
+    },
+    {
+      "product": "oats",
+      "need_kg": 9.702000000000002,
+      "packs": 10,
+      "bought_kg": 10.0,
+      "cost_rub": 1600.0
+    },
+    {
+      "product": "oil",
+      "need_kg": 13.30383318072217,
+      "packs": 14,
+      "bought_kg": 14.0,
+      "cost_rub": 3080.0
+    },
+    {
+      "product": "onions",
+      "need_kg": 15.307613544900034,
+      "packs": 4,
+      "bought_kg": 20.0,
+      "cost_rub": 2000.0
+    },
+    {
+      "product": "pasta",
+      "need_kg": 8.0,
+      "packs": 8,
+      "bought_kg": 8.0,
+      "cost_rub": 1440.0
+    },
+    {
+      "product": "peanut_butter",
+      "need_kg": 13.860000000000001,
+      "packs": 40,
+      "bought_kg": 14.0,
+      "cost_rub": 8400.0
+    },
+    {
+      "product": "potatoes",
+      "need_kg": 20.790000000000003,
+      "packs": 5,
+      "bought_kg": 25.0,
+      "cost_rub": 2500.0
+    },
+    {
+      "product": "raisins",
+      "need_kg": 2.7720000000000002,
+      "packs": 6,
+      "bought_kg": 3.0,
+      "cost_rub": 1800.0
+    },
+    {
+      "product": "rice",
+      "need_kg": 36.41693262810106,
+      "packs": 37,
+      "bought_kg": 37.0,
+      "cost_rub": 7030.0
+    },
+    {
+      "product": "sugar",
+      "need_kg": 14.553000000000003,
+      "packs": 15,
+      "bought_kg": 15.0,
+      "cost_rub": 1800.0
+    },
+    {
+      "product": "tomatoes",
+      "need_kg": 4.452773613193403,
+      "packs": 1,
+      "bought_kg": 5.0,
+      "cost_rub": 1250.0
+    },
+    {
+      "product": "veg_frozen",
+      "need_kg": 21.518340048348108,
+      "packs": 9,
+      "bought_kg": 22.5,
+      "cost_rub": 5625.0
+    }
+  ],
+  "storage_used_l": {
+    "dry": 809.5899999999999,
+    "chilled": 75.22,
+    "frozen": 99.0
+  },
+  "checks": [
+    {
+      "code": "C1",
+      "text": "Одно блюдо на каждый приём пищи каждых суток",
+      "ok": true,
+      "actual": 21.0,
+      "limit": 21.0,
+      "unit": "сут."
+    },
+    {
+      "code": "C2",
+      "text": "Блюдо в приёме пищи не повторяется чаще чем раз в 3 сут.",
+      "ok": true,
+      "actual": 3.0,
+      "limit": 3.0,
+      "unit": "сут."
+    },
+    {
+      "code": "C3",
+      "text": "Срок годности: продукт используется не позже shelf_days (минимальный запас: tomatoes)",
+      "ok": true,
+      "actual": 0.0,
+      "limit": 0.0,
+      "unit": "сут."
+    },
+    {
+      "code": "C4a",
+      "text": "Калорийность суток не меньше нормы",
+      "ok": true,
+      "actual": 3999.9999999999995,
+      "limit": 4000.0,
+      "unit": "ккал"
+    },
+    {
+      "code": "C4c",
+      "text": "Белки не меньше нормы",
+      "ok": true,
+      "actual": 139.99999999999997,
+      "limit": 140.0,
+      "unit": "г"
+    },
+    {
+      "code": "C4d",
+      "text": "Жиры не меньше нормы",
+      "ok": true,
+      "actual": 131.3656715601237,
+      "limit": 130.0,
+      "unit": "г"
+    },
+    {
+      "code": "C4f",
+      "text": "Углеводы не меньше нормы",
+      "ok": true,
+      "actual": 532.4772052821834,
+      "limit": 520.0,
+      "unit": "г"
+    },
+    {
+      "code": "C5",
+      "text": "Каждый приём пищи даёт не меньше заданной доли суточных калорий",
+      "ok": true,
+      "actual": 599.9999999999998,
+      "limit": 600.0,
+      "unit": "ккал"
+    },
+    {
+      "code": "C6",
+      "text": "Множители порций в пределах [scale_min, scale_max]",
+      "ok": true,
+      "actual": 1.5,
+      "limit": 1.5,
+      "unit": ""
+    },
+    {
+      "code": "C7",
+      "text": "Закуплено не меньше потребности (с резервом) по каждому продукту",
+      "ok": true,
+      "actual": 0.0,
+      "limit": 0.0,
+      "unit": "кг"
+    },
+    {
+      "code": "C8",
+      "text": "Стоимость закупки не превышает бюджет",
+      "ok": true,
+      "actual": 149919.5,
+      "limit": 150000.0,
+      "unit": "RUB"
+    },
+    {
+      "code": "C9d",
+      "text": "Объём закупки влезает: сухой склад",
+      "ok": true,
+      "actual": 809.5899999999999,
+      "limit": 1500.0,
+      "unit": "л"
+    },
+    {
+      "code": "C9c",
+      "text": "Объём закупки влезает: холодильник",
+      "ok": true,
+      "actual": 75.22,
+      "limit": 500.0,
+      "unit": "л"
+    },
+    {
+      "code": "C9f",
+      "text": "Объём закупки влезает: морозильник",
+      "ok": true,
+      "actual": 99.0,
+      "limit": 500.0,
+      "unit": "л"
+    }
+  ],
+  "stats": {
+    "lp_solved": 350.0,
+    "lp_pivots": 9859.0,
+    "dp_iterations": 3430.0,
+    "time_s": 0.33114291698439047,
+    "lp_regimes": 2.0
+  }
+}

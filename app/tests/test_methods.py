@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 from scipy.optimize import linprog   # только для сверки
 
-from provisioning.methods import (BellmanMenuMethod, GreedyMenuMethod, LPTask, MenuTask,
+from src.provisioning.methods import (BellmanMenuMethod, GreedyMenuMethod, LPTask, MenuTask,
                                   SimplexMethod)
 
 

@@ -1,2 +1,2 @@
 {"crew": 12.5, "weeks": 99, "budget": 0, "price_principle": "median", "variety_window": 5,
- "norms": {"kcal_min": 4000, "kcal_max": 3000}, "weight": 70}
+ "norms": {"kcal_min": 4000}, "weight": 70}

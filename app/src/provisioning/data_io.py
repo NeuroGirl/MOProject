@@ -14,8 +14,8 @@ from .model import (PRICE_PRINCIPLES, SLOTS, STORAGE, Dish, Norms, Problem,
 TOP_KEYS = {"crew", "weeks", "budget", "price_principle", "variety_window", "reserve",
             "norms", "storage_l", "products_file", "dishes_file"}
 REQUIRED_KEYS = ("crew", "weeks", "budget")
-MAX_CREW, MAX_WEEKS = 1000, 8
-DEFAULT_STORAGE = {"dry": 1500.0, "chilled": 500.0, "frozen": 500.0}
+MAX_CREW, MAX_WEEKS = 300, 26
+DEFAULT_STORAGE = {"dry": 90000.0, "chilled": 60000.0, "frozen": 100000.0}
 
 
 def _is_num(v: Any) -> bool:
@@ -49,8 +49,8 @@ def _number(raw: dict, key: str, errors: List[str], *, lo=None, hi=None,
 # ----------------------------------------------------------------- справочники
 def load_products(path: str, errors: List[str]) -> Dict[str, Product]:
     products: Dict[str, Product] = {}
-    cols = ["id", "name", "storage", "kcal", "protein", "fat", "carbs", "price_mean",
-            "price_max", "shelf_days", "pack_kg", "volume_l_per_kg"]
+    cols = ["id", "name", "storage", "kcal", "protein", "fat", "carbs", "price_mean_rub",
+            "price_max_rub", "shelf_days", "pack_kg", "volume_l_per_kg"]
     try:
         with open(path, encoding="utf-8", newline="") as f:
             rd = csv.DictReader(f)
@@ -76,12 +76,13 @@ def load_products(path: str, errors: List[str]) -> Dict[str, Product]:
                     errors.append(f"Файл {path}, строка {ln} ('{pid}'): отрицательные значения, "
                                   f"pack_kg<=0 или shelf_days<1")
                     continue
-                if num["price_max"] < num["price_mean"]:
-                    errors.append(f"Файл {path}, строка {ln} ('{pid}'): price_max < price_mean")
+                if num["price_max_rub"] < num["price_mean_rub"]:
+                    errors.append(f"Файл {path}, строка {ln} ('{pid}'): "
+                                  "price_max_rub < price_mean_rub")
                     continue
                 products[pid] = Product(pid, row["name"], row["storage"],
                                         num["kcal"], num["protein"], num["fat"], num["carbs"],
-                                        num["price_mean"], num["price_max"],
+                                        num["price_mean_rub"], num["price_max_rub"],
                                         int(num["shelf_days"]), num["pack_kg"],
                                         num["volume_l_per_kg"])
     except OSError as e:
@@ -178,10 +179,6 @@ def parse_input(raw: Any, base_dir: str = ".") -> Problem:
                 vals[k] = v
         if not any(k.startswith("norms") or "'norms." in k for k in errors):
             n = Norms(**vals)
-            if n.kcal_min > n.kcal_max:
-                errors.append("norms: kcal_min больше kcal_max")
-            if n.fat_min > n.fat_max:
-                errors.append("norms: fat_min больше fat_max")
             if n.scale_min > n.scale_max:
                 errors.append("norms: scale_min больше scale_max")
             if n.slot_kcal_share_min > 1 / 3:

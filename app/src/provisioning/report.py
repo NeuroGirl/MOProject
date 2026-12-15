@@ -32,7 +32,7 @@ def format_journal(sol: Solution) -> str:
     add("=" * 72)
     add("ЖУРНАЛ РАСЧЁТА: закупка провизии для рейса")
     add("=" * 72)
-    add(f"Экипаж: {p.crew} чел. | Рейс: {p.weeks} нед. ({p.days} сут.) | Бюджет: {p.budget:.2f} EUR")
+    add(f"Экипаж: {p.crew} чел. | Рейс: {p.weeks} нед. ({p.days} сут.) | Бюджет: {p.budget:.2f} RUB")
     add(f"Принцип по ценам: {p.price_principle} | Окно разнообразия: {p.variety_window} | "
         f"Резерв: {p.reserve:.0%} | Метод меню: {sol.planner}")
     add(f"Статус: {STATUS_RU.get(sol.status, sol.status)}")
@@ -43,11 +43,11 @@ def format_journal(sol: Solution) -> str:
         return "\n".join(L)
 
     add("")
-    add(f"КРИТЕРИЙ (стоимость закупки с упаковками): {sol.criterion:.2f} EUR")
-    add(f"  до округления до упаковок (оптимум ДП): {sol.cost_fractional:.2f} EUR")
-    add(f"  то же меню по средним ценам: {sol.cost_at_mean:.2f} EUR | по наихудшим ценам: "
-        f"{sol.cost_at_worst:.2f} EUR")
-    add(f"  остаток бюджета: {p.budget - sol.criterion:.2f} EUR")
+    add(f"КРИТЕРИЙ (стоимость закупки с упаковками): {sol.criterion:.2f} RUB")
+    add(f"  до округления до упаковок (оптимум ДП): {sol.cost_fractional:.2f} RUB")
+    add(f"  то же меню по средним ценам: {sol.cost_at_mean:.2f} RUB | по наихудшим ценам: "
+        f"{sol.cost_at_worst:.2f} RUB")
+    add(f"  остаток бюджета: {p.budget - sol.criterion:.2f} RUB")
 
     add("")
     add("ПЕРЕМЕННЫЕ РЕШЕНИЯ: меню по суткам (множители порций; добавки, г/чел.)")
@@ -58,11 +58,11 @@ def format_journal(sol: Solution) -> str:
         add(f"  Сутки {d.day:>2}: {names}")
         add(f"            добавки: {supp}")
         add(f"            {d.nutrients['kcal']:.0f} ккал, Б {d.nutrients['protein']:.0f}, "
-            f"Ж {d.nutrients['fat']:.0f}, У {d.nutrients['carbs']:.0f}; {d.cost_person:.2f} EUR/чел.")
+            f"Ж {d.nutrients['fat']:.0f}, У {d.nutrients['carbs']:.0f}; {d.cost_person:.2f} RUB/чел.")
 
     add("")
     add("ПЕРЕМЕННЫЕ РЕШЕНИЯ: список закупки")
-    add(f"  {'Продукт':<30}{'нужно, кг':>10}{'упаковок':>10}{'куплено, кг':>13}{'EUR':>10}")
+    add(f"  {'Продукт':<30}{'нужно, кг':>10}{'упаковок':>10}{'куплено, кг':>13}{'RUB':>10}")
     for l in sorted(sol.purchase, key=lambda x: -x.cost):
         add(f"  {_pname(sol, l.product_id):<30}{l.need_kg:>10.2f}{l.packs:>10d}{l.bought_kg:>13.2f}{l.cost:>10.2f}")
 
@@ -92,16 +92,16 @@ def solution_to_dict(sol: Solution) -> dict:
     p = sol.problem
     return {
         "status": sol.status, "message": sol.message, "planner": sol.planner,
-        "criterion_eur": sol.criterion, "cost_fractional_eur": sol.cost_fractional,
-        "cost_at_mean_eur": sol.cost_at_mean, "cost_at_worst_eur": sol.cost_at_worst,
+        "criterion_rub": sol.criterion, "cost_fractional_rub": sol.cost_fractional,
+        "cost_at_mean_rub": sol.cost_at_mean, "cost_at_worst_rub": sol.cost_at_worst,
         "input": {"crew": p.crew, "weeks": p.weeks, "budget": p.budget,
                   "price_principle": p.price_principle, "variety_window": p.variety_window,
                   "reserve": p.reserve},
         "days": [{"day": d.day, "dishes": list(d.dish_ids), "scales": list(d.scales),
                   "supplements_g": d.supplements_g, "nutrients": d.nutrients,
-                  "cost_person_eur": d.cost_person} for d in sol.days],
+                  "cost_person_rub": d.cost_person} for d in sol.days],
         "purchase": [{"product": l.product_id, "need_kg": l.need_kg, "packs": l.packs,
-                      "bought_kg": l.bought_kg, "cost_eur": l.cost} for l in sol.purchase],
+                      "bought_kg": l.bought_kg, "cost_rub": l.cost} for l in sol.purchase],
         "storage_used_l": sol.storage_used_l,
         "checks": [{"code": c.code, "text": c.text, "ok": bool(c.ok), "actual": float(c.actual),
                     "limit": float(c.limit), "unit": c.unit} for c in sol.checks],
@@ -126,7 +126,7 @@ def write_outputs(sol: Solution, outdir: str) -> List[str]:
         with open(path("menu.csv"), "w", encoding="utf-8", newline="") as f:
             w = csv.writer(f)
             w.writerow(["day", "breakfast", "lunch", "dinner", "scale_b", "scale_l", "scale_d",
-                        "supplements", "kcal", "protein", "fat", "carbs", "cost_person_eur"])
+                        "supplements", "kcal", "protein", "fat", "carbs", "cost_person_rub"])
             for d in sol.days:
                 w.writerow([d.day, *[_dish_name(sol, i) for i in d.dish_ids],
                             *[f"{s:.3f}" for s in d.scales],
@@ -136,7 +136,7 @@ def write_outputs(sol: Solution, outdir: str) -> List[str]:
                             f"{d.cost_person:.3f}"])
         with open(path("purchase.csv"), "w", encoding="utf-8", newline="") as f:
             w = csv.writer(f)
-            w.writerow(["product_id", "product", "need_kg", "packs", "pack_kg", "bought_kg", "cost_eur"])
+            w.writerow(["product_id", "product", "need_kg", "packs", "pack_kg", "bought_kg", "cost_rub"])
             for l in sol.purchase:
                 pr = sol.problem.products[l.product_id]
                 w.writerow([l.product_id, pr.name, f"{l.need_kg:.3f}", l.packs, pr.pack_kg,

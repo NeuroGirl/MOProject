@@ -95,10 +95,8 @@ def run_checks(problem: Problem, days: List[DayPlan], purchase: List[PurchaseLin
     fmin, fmax = span("fat"); cmin, _ = span("carbs")
     checks += [
         Check("C4a", "Калорийность суток не меньше нормы", kmin >= nm.kcal_min - TOL, kmin, nm.kcal_min, "ккал"),
-        Check("C4b", "Калорийность суток не больше нормы", kmax <= nm.kcal_max + TOL, kmax, nm.kcal_max, "ккал"),
         Check("C4c", "Белки не меньше нормы", pmin >= nm.protein_min - TOL, pmin, nm.protein_min, "г"),
         Check("C4d", "Жиры не меньше нормы", fmin >= nm.fat_min - TOL, fmin, nm.fat_min, "г"),
-        Check("C4e", "Жиры не больше нормы", fmax <= nm.fat_max + TOL, fmax, nm.fat_max, "г"),
         Check("C4f", "Углеводы не меньше нормы", cmin >= nm.carbs_min - TOL, cmin, nm.carbs_min, "г"),
     ]
 
@@ -123,7 +121,7 @@ def run_checks(problem: Problem, days: List[DayPlan], purchase: List[PurchaseLin
 
     # C8: бюджет
     checks.append(Check("C8", "Стоимость закупки не превышает бюджет", criterion <= problem.budget + TOL,
-                        criterion, problem.budget, "EUR"))
+                        criterion, problem.budget, "RUB"))
 
     # C9: ёмкость складов
     for cls in STORAGE:

@@ -30,9 +30,9 @@ PAGE = """<!doctype html><html lang="ru"><head><meta charset="utf-8">
 </style></head><body>
 <h1>Оптимальная закупка провизии для рейса</h1>
 <form method="post"><fieldset><legend>Параметры рейса</legend>
- <label>Экипаж, чел. <input type="number" name="crew" min="1" max="1000" value="{{f.crew}}"></label>
- <label>Недель <input type="number" name="weeks" min="1" max="8" value="{{f.weeks}}"></label>
- <label>Бюджет, EUR <input type="number" step="any" name="budget" value="{{f.budget}}"></label>
+ <label>Экипаж, чел. <input type="number" name="crew" min="1" max="300" value="{{f.crew}}"></label>
+ <label>Недель <input type="number" name="weeks" min="1" max="26" value="{{f.weeks}}"></label>
+ <label>Бюджет, RUB <input type="number" step="any" name="budget" value="{{f.budget}}"></label>
  <label>Цены
   <select name="price_principle">
    <option value="mean" {{'selected' if f.price_principle=='mean'}}>средние</option>
@@ -49,8 +49,8 @@ PAGE = """<!doctype html><html lang="ru"><head><meta charset="utf-8">
 {% if errors %}<div class="err"><b>Ошибка входных данных:</b><ul>{% for e in errors %}<li>{{e}}</li>{% endfor %}</ul></div>{% endif %}
 {% if sol %}
 <div class="box"><b>Статус:</b> <span class="{{'ok' if sol.ok else 'bad'}}">{{status_ru}}</span><br>{{sol.message}}
-{% if sol.days %}<br><b>Критерий (стоимость закупки):</b> {{'%.2f'|format(sol.criterion)}} EUR из {{'%.2f'|format(sol.problem.budget)}} EUR
- · по средним ценам {{'%.2f'|format(sol.cost_at_mean)}}, по наихудшим {{'%.2f'|format(sol.cost_at_worst)}} EUR
+{% if sol.days %}<br><b>Критерий (стоимость закупки):</b> {{'%.2f'|format(sol.criterion)}} RUB из {{'%.2f'|format(sol.problem.budget)}} RUB
+ · по средним ценам {{'%.2f'|format(sol.cost_at_mean)}}, по наихудшим {{'%.2f'|format(sol.cost_at_worst)}} RUB
  · {{'%.2f'|format(sol.stats.time_s)}} с, пивотов {{sol.stats.lp_pivots}}, шагов ДП {{sol.stats.dp_iterations}}{% endif %}</div>
 {% if plot %}<img alt="график" style="max-width:100%" src="data:image/png;base64,{{plot}}">{% endif %}
 {% if sol.days %}
@@ -58,7 +58,7 @@ PAGE = """<!doctype html><html lang="ru"><head><meta charset="utf-8">
 {% for d in sol.days %}<tr><td>{{d.day}}</td>{% for i in d.dish_ids %}<td>{{dn[i]}} ×{{'%.2f'|format(d.scales[loop.index0])}}</td>{% endfor %}
 <td>{% for k,v in d.supplements_g.items() %}{{pn[k]}} {{'%.0f'|format(v)}}{{', ' if not loop.last}}{% endfor %}</td>
 <td>{{'%.0f'|format(d.nutrients.kcal)}}</td><td>{{'%.0f'|format(d.nutrients.protein)}}/{{'%.0f'|format(d.nutrients.fat)}}/{{'%.0f'|format(d.nutrients.carbs)}}</td></tr>{% endfor %}</table>
-<h3>Список закупки</h3><table><tr><th>Продукт</th><th>Нужно, кг</th><th>Упаковок</th><th>Куплено, кг</th><th>EUR</th></tr>
+<h3>Список закупки</h3><table><tr><th>Продукт</th><th>Нужно, кг</th><th>Упаковок</th><th>Куплено, кг</th><th>RUB</th></tr>
 {% for l in purchase %}<tr><td>{{pn[l.product_id]}}</td><td>{{'%.2f'|format(l.need_kg)}}</td><td>{{l.packs}}</td><td>{{'%.2f'|format(l.bought_kg)}}</td><td>{{'%.2f'|format(l.cost)}}</td></tr>{% endfor %}</table>
 <h3>Проверка ограничений</h3><table><tr><th>Код</th><th>Ограничение</th><th>Факт</th><th>Предел</th><th></th></tr>
 {% for c in sol.checks %}<tr><td>{{c.code}}</td><td>{{c.text}}</td><td>{{'%.2f'|format(c.actual)}} {{c.unit}}</td><td>{{'%.2f'|format(c.limit)}} {{c.unit}}</td><td class="{{'ok' if c.ok else 'bad'}}">{{'OK' if c.ok else 'НАРУШЕНО'}}</td></tr>{% endfor %}</table>
@@ -72,7 +72,7 @@ def create_app(input_path: str = "data/example_input.json") -> Flask:
     base_dir = os.path.dirname(input_path)
     with open(input_path, encoding="utf-8") as fh:
         defaults = json.load(fh)
-    defaults.setdefault("storage_l", {"dry": 1500, "chilled": 500, "frozen": 500})
+    defaults.setdefault("storage_l", {"dry": 90000.0, "chilled": 60000.0, "frozen": 100000.0})
     defaults.setdefault("price_principle", "mean")
     defaults.setdefault("variety_window", 2)
     defaults.setdefault("reserve", 0.1)

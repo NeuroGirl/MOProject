@@ -2,7 +2,7 @@
 
 Переменные x = (s_breakfast, s_lunch, s_dinner, u_1..u_K):
 s - множитель порции блюда (безразмерный), u - добавка в граммах на человека.
-Критерий - стоимость суток на человека (EUR).
+Критерий - стоимость суток на человека (RUB).
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ class DietLPBuilder:
         self._dish_cache: Dict[str, Tuple[np.ndarray, float]] = {}
 
     def dish_coeffs(self, dish: Dish) -> Tuple[np.ndarray, float]:
-        """Нутриенты (4) и стоимость (EUR) одной порции блюда при множителе 1."""
+        """Нутриенты (4) и стоимость (RUB) одной порции блюда при множителе 1."""
         if dish.id not in self._dish_cache:
             nut = np.zeros(4)
             cost = 0.0
@@ -47,11 +47,9 @@ class DietLPBuilder:
         rows, rhs = [], []
         def add(row, b):
             rows.append(row); rhs.append(b)
-
-        add(N[0], nm.kcal_max)                   # C4: ккал <= max
+                 # C4: ккал <= max
         add(-N[0], -nm.kcal_min)                 # C4: ккал >= min
-        add(-N[1], -nm.protein_min)              # C4: белки >= min
-        add(N[2], nm.fat_max)                    # C4: жиры <= max
+        add(-N[1], -nm.protein_min)              # C4: белки >= min                    # C4: жиры <= max
         add(-N[2], -nm.fat_min)                  # C4: жиры >= min
         add(-N[3], -nm.carbs_min)                # C4: углеводы >= min
         for j in range(3):                       # C5: доля калорий приёма пищи

@@ -131,15 +131,15 @@ def solve(problem: Problem, planner: str = "bellman", lp_method: Method | None =
         codes = {c.code for c in failed}
         if codes == {"C8"}:
             sol.status = "budget_exceeded"
-            sol.message = (f"Бюджет {problem.budget:.2f} EUR недостаточен: минимальная найденная "
-                           f"стоимость закупки {criterion:.2f} EUR.")
+            sol.message = (f"Бюджет {problem.budget:.2f} RUB недостаточен: минимальная найденная "
+                           f"стоимость закупки {criterion:.2f} RUB.")
         elif codes <= {"C9d", "C9c", "C9f", "C8"} and any(c.startswith("C9") for c in codes):
             sol.status = "storage_exceeded"
             sol.message = "Закупка не помещается на складах: " + ", ".join(
                 f"{c.text.split(': ')[1]} ({c.actual:.0f} л > {c.limit:.0f} л)"
                 for c in failed if c.code.startswith("C9"))
             if "C8" in codes:
-                sol.message += f"; также превышен бюджет ({criterion:.2f} > {problem.budget:.2f} EUR)."
+                sol.message += f"; также превышен бюджет ({criterion:.2f} > {problem.budget:.2f} RUB)."
         else:
             sol.status = "constraints_violated"
             sol.message = "Нарушены ограничения: " + ", ".join(sorted(codes))

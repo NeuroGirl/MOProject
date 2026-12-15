@@ -4,9 +4,9 @@ import os
 
 import pytest
 
-from provisioning.cli import main
-from provisioning.data_io import load_problem, parse_input
-from provisioning.errors import InputError
+from src.provisioning.cli import main
+from src.provisioning.data_io import load_problem, parse_input
+from src.provisioning.errors import InputError
 
 DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 
@@ -63,7 +63,7 @@ def test_cli_exit_codes(tmp_path, capsys):
 
 
 def test_web_form_roundtrip():
-    from provisioning.web import create_app
+    from src.provisioning.web import create_app
     client = create_app(os.path.join(DATA, "example_input.json")).test_client()
     assert client.get("/").status_code == 200
     r = client.post("/", data={"crew": "6", "weeks": "1", "budget": "400", "price_principle": "mean",

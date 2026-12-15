@@ -51,7 +51,7 @@ def main(argv=None) -> int:
     if sol.status == "infeasible":
         print(f"РЕЗУЛЬТАТ: {sol.message}", file=sys.stderr)
         return 3
-    print(f"КРИТЕРИЙ: {sol.criterion:.2f} EUR (бюджет {problem.budget:.2f} EUR) - статус: {sol.status}")
+    print(f"КРИТЕРИЙ: {sol.criterion:.2f} RUB (бюджет {problem.budget:.2f} RUB) - статус: {sol.status}")
     return 0 if sol.ok else 3
 
 

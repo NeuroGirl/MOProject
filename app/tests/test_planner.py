@@ -3,8 +3,8 @@ import os
 
 import pytest
 
-from provisioning.data_io import load_problem
-from provisioning.planner import solve
+from src.provisioning.data_io import load_problem
+from src.provisioning.planner import solve
 
 DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 
@@ -48,7 +48,7 @@ def test_variety_rule_respected(problem):
 def test_shelf_life_respected():
     p = load_problem(os.path.join(DATA, "example_input.json"))
     p.weeks = 4
-    p.budget = 5000.0
+    p.budget = 500000.0
     sol = solve(p)
     assert sol.status == "ok"
     by_id = {d.id: d for d in p.dishes}
